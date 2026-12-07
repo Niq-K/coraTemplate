@@ -1,0 +1,14 @@
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Check, Truck } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router';
+import { useCart } from '../context/CartContext';
+import { brl, products } from '../data/products';
+export default function Product() {
+ const { id } = useParams(); const navigate=useNavigate(); const {addItem}=useCart();
+ const product = products.find(p=>p.id===Number(id));
+ const [size,setSize]=useState(''); const [added,setAdded]=useState(false);
+ useEffect(()=>{setSize('');setAdded(false);},[id]);
+ if (!product) return <div className="site-container py-24"><h1>Produto não encontrado</h1><Link to="/colecao" className="underline">Voltar à coleção</Link></div>;
+ function handleAdd(){if(!product || !size)return;addItem(product,size);setAdded(true);}
+ return <div className="site-container pt-8"><Link to="/colecao" className="inline-flex gap-2 items-center text-xs uppercase tracking-widest mb-8"><ArrowLeft size={16}/> Voltar à coleção</Link><div className="grid md:grid-cols-2 gap-8 lg:gap-16"><div className="grid grid-cols-2 gap-3 items-start"><img className="col-span-2 w-full aspect-[3/4] object-cover bg-sand" src={product.image} alt={product.name}/><img className="w-full aspect-[3/4] object-cover bg-sand" src={product.secondImage} alt={`Outra fotografia de ${product.name}`}/><img className="w-full aspect-[3/4] object-cover bg-sand" src={product.image} alt={`Detalhe de ${product.name}`}/></div><div className="md:sticky md:top-32 md:self-start pt-5"><p className="eyebrow">Cora Canela / {product.category}</p><h1 className="font-editorial text-4xl md:text-5xl mt-3">{product.name}</h1><p className="text-xl mt-5">{brl(product.price)}</p><p className="text-muted text-sm mt-7 leading-7">{product.description}</p><div className="border-t border-stone-200 mt-9 pt-7"><p className="uppercase tracking-widest text-xs mb-4">Escolha o tamanho</p><div className="flex gap-2 flex-wrap">{product.sizes.map(s=><button key={s} type="button" onClick={()=>{setSize(s);setAdded(false)}} aria-pressed={size===s} className={`min-w-12 h-12 border text-sm ${size===s?'bg-dark text-white border-dark':'border-stone-300 hover:border-dark'}`}>{s}</button>)}</div></div><button disabled={!size} onClick={handleAdd} className="primary-button mt-8 w-full">{added ? <><Check size={18}/> Adicionado ao carrinho</> : 'Adicionar ao carrinho'}</button>{added && <button onClick={()=>navigate('/carrinho')} className="mt-4 block w-full text-center underline underline-offset-4 text-sm">Ver meu carrinho</button>}{!size && <p className="text-xs text-muted mt-3">Selecione um tamanho para adicionar.</p>}<div className="border-t border-stone-200 mt-10 pt-6 text-muted flex items-center gap-3 text-sm"><Truck size={21}/> Frete calculado no checkout (simulação)</div></div></div></div>;
+}
