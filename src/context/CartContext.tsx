@@ -38,6 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
   const count = items.reduce((total, item) => total + item.quantity, 0);
   const subtotal = items.reduce((total, item) => total + item.product.price * item.quantity, 0);
+  function clearCart() { setItems([]); }
   return <CartContext.Provider value={{items, count, subtotal, addItem, removeItem, changeQuantity, clearCart}}>{children}</CartContext.Provider>;
 }
 export function useCart() {
