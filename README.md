@@ -1,0 +1,2 @@
+# coraTemplate
+Template for ecommerce
